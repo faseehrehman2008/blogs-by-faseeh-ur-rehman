@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogHub - Full Stack Blog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="flex-between">
+                <h1><i class="fas fa-pen-fancy"></i> Blogs By Faseeh Ur Rehman</h1>
+                <div id="authSection"></div>
+            </div>
+        </header>
+
+        <!-- Auth Forms -->
+        <div id="authForms" class="card" style="display: none;">
+            <div class="auth-grid">
+                <div class="auth-form">
+                    <h3><i class="fas fa-user-plus"></i> Register</h3>
+                    <input type="text" id="regUsername" placeholder="Username (min 3 chars)">
+                    <input type="password" id="regPassword" placeholder="Password (min 3 chars)">
+                    <button class="btn btn-primary" id="registerBtn"><i class="fas fa-check"></i> Sign Up</button>
+                </div>
+                <div class="auth-form">
+                    <h3><i class="fas fa-sign-in-alt"></i> Login</h3>
+                    <input type="text" id="loginUsername" placeholder="Username">
+                    <input type="password" id="loginPassword" placeholder="Password">
+                    <button class="btn btn-primary" id="loginBtn"><i class="fas fa-arrow-right"></i> Log In</button>
+                </div>
+            </div>
+            <p class="text-center text-muted">Demo: any user/pass (min 3 chars). Admin: admin/admin</p>
+        </div>
+
+        <!-- Create Post -->
+        <div id="createPostSection" class="card" style="display: none;">
+            <h3><i class="fas fa-plus-circle"></i> <span id="postFormTitle">Create New Post</span></h3>
+            <input type="text" id="postTitle" placeholder="Post title">
+            <textarea id="postContent" placeholder="Write your post content..."></textarea>
+            <div class="flex gap-2">
+                <button class="btn btn-primary" id="createPostBtn"><i class="fas fa-paper-plane"></i> Publish</button>
+                <button class="btn btn-outline" id="cancelEditBtn" style="display: none;">Cancel Edit</button>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="card admin-panel" style="display: none;">
+            <h4><i class="fas fa-gavel"></i> Admin Dashboard</h4>
+            <div class="admin-tabs">
+                <button class="btn btn-sm admin-tab active" data-tab="posts">Posts</button>
+                <button class="btn btn-sm admin-tab" data-tab="comments">Comments</button>
+                <button class="btn btn-sm admin-tab" data-tab="users">Users</button>
+            </div>
+            <div id="adminContent" class="admin-content"></div>
+        </div>
+
+        <!-- Posts Feed -->
+        <div id="postsFeed">
+            <div class="flex-between">
+                <h3><i class="fas fa-newspaper"></i> Latest Posts</h3>
+                <span class="text-muted" id="postCount"></span>
+            </div>
+            <div id="postList"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/posts.js"></script>
+    <script src="js/comments.js"></script>
+    <script src="js/likes.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
